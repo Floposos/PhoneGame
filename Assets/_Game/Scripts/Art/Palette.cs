@@ -31,6 +31,7 @@ namespace ITWerkstatt.Art
             // Level
             { "wall",    "#F3E3C7" }, { "wall2",   "#E2CBA6" }, { "asphalt", "#7D8798" },
             { "grass",   "#7CC46B" }, { "plant",   "#4FA36B" },
+            { "cash",    "#6CC56B" }, { "cash2",   "#4E9F52" },
         };
 
         public static Color Get(string key)

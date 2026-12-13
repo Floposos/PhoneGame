@@ -6,7 +6,7 @@ namespace ITWerkstatt.Spieler
 {
     /// <summary>Bewegt die Figur relativ zur Kamera und dreht sie in Laufrichtung.</summary>
     [RequireComponent(typeof(CharacterController))]
-    public class SpielerBewegung : MonoBehaviour
+    public class SpielerBewegung : MonoBehaviour, IBeweger
     {
         [SerializeField] TouchJoystick joystick;
         [Tooltip("Meter pro Sekunde ohne Skills")]
@@ -23,6 +23,7 @@ namespace ITWerkstatt.Spieler
         CharacterController cc;
         Transform kamera;
         float fallTempo;
+        Vector3 soll;
 
         void Awake()
         {
@@ -39,15 +40,20 @@ namespace ITWerkstatt.Spieler
             Vector3 rechts = Vector3.Cross(Vector3.up, vor);
             Vector3 ziel = (rechts * eingabe.x + vor * eingabe.y) * MaxTempo;
 
-            Vector3 boden = Vector3.MoveTowards(Geschwindigkeit, ziel, beschleunigung * Time.deltaTime);
+            // Eigener Geschwindigkeitszustand (unabhaengig von der Bildrate)
+            soll = Vector3.MoveTowards(soll, ziel, beschleunigung * Time.deltaTime);
             if (ziel.sqrMagnitude > 0.01f)
                 transform.rotation = Quaternion.RotateTowards(transform.rotation, Quaternion.LookRotation(ziel), drehTempo * Time.deltaTime);
 
-            fallTempo = cc.isGrounded ? -2f : fallTempo + Physics.gravity.y * Time.deltaTime;
-            cc.Move((boden + Vector3.up * fallTempo) * Time.deltaTime);
+            fallTempo = cc.isGrounded ? -2f : Mathf.Max(fallTempo + Physics.gravity.y * Time.deltaTime, -20f);
+            Vector3 vorher = transform.position;
+            cc.Move((soll + Vector3.up * fallTempo) * Time.deltaTime);
 
-            Vector3 echt = cc.velocity;
-            Geschwindigkeit = new Vector3(echt.x, 0f, echt.z);
+            // Tatsaechliche Bewegung fuer Animation und Stapel (an Waenden = langsamer)
+            Vector3 echt = (transform.position - vorher) / Mathf.Max(Time.deltaTime, 0.0001f);
+            echt.y = 0f;
+            Geschwindigkeit = Vector3.Lerp(Geschwindigkeit, echt, 1f - Mathf.Exp(-20f * Time.deltaTime));
+            if (echt.sqrMagnitude < soll.sqrMagnitude * 0.04f) soll = Vector3.MoveTowards(soll, echt, beschleunigung * Time.deltaTime);
         }
 
         static Vector2 Tastatur()

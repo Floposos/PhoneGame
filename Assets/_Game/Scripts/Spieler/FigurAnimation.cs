@@ -8,7 +8,8 @@ namespace ITWerkstatt.Spieler
     /// </summary>
     public class FigurAnimation : MonoBehaviour
     {
-        [SerializeField] SpielerBewegung bewegung;
+        [Tooltip("Komponente, die IBeweger umsetzt")]
+        [SerializeField] MonoBehaviour bewegungsQuelle;
         [SerializeField] Transform armLinks, armRechts, beinLinks, beinRechts;
 
         [Header("Laufen")]
@@ -25,12 +26,14 @@ namespace ITWerkstatt.Spieler
         [SerializeField] float atemStaerke = 0.025f;
         [SerializeField] float armRuhe = 4f;
 
+        IBeweger bewegung;
         float phase, tempoAnteil, neigung;
         Vector3 startPos, startSkala, letzteGeschwindigkeit;
         Quaternion startRot, aL, aR, bL, bR;
 
         void Awake()
         {
+            bewegung = bewegungsQuelle as IBeweger;
             startPos = transform.localPosition;
             startRot = transform.localRotation;
             startSkala = transform.localScale;
@@ -42,8 +45,8 @@ namespace ITWerkstatt.Spieler
         {
             float dt = Time.deltaTime;
             if (dt <= 0f) return;
-            Vector3 v = bewegung ? bewegung.Geschwindigkeit : Vector3.zero;
-            float ziel = bewegung ? Mathf.Clamp01(v.magnitude / Mathf.Max(0.01f, bewegung.MaxTempo)) : 0f;
+            Vector3 v = bewegung != null ? bewegung.Geschwindigkeit : Vector3.zero;
+            float ziel = bewegung != null ? Mathf.Clamp01(v.magnitude / Mathf.Max(0.01f, bewegung.MaxTempo)) : 0f;
             tempoAnteil = Mathf.Lerp(tempoAnteil, ziel, 1f - Mathf.Exp(-12f * dt));
 
             phase += dt * schrittFrequenz * Mathf.Lerp(0.7f, 1f, tempoAnteil) * Mathf.PI * 2f;

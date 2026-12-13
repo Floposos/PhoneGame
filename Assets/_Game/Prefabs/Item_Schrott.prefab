@@ -9,6 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4822171624847750742}
+  - component: {fileID: 5075565965592013493}
   m_Layer: 0
   m_Name: Item_Schrott
   m_TagString: Untagged
@@ -32,6 +33,20 @@ Transform:
   - {fileID: 6539716041845785550}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5075565965592013493
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4947643827993446362}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b9210b09b4d61438abfb26fe0dcc2d31, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ITWerkstatt::ITWerkstatt.Items.Item
+  typ: 0
+  hoehe: 0.2
 --- !u!1001 &6722471722774766629
 PrefabInstance:
   m_ObjectHideFlags: 0
