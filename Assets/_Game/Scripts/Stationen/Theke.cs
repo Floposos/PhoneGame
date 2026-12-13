@@ -18,6 +18,8 @@ namespace ITWerkstatt.Stationen
         [SerializeField] GridLager ware;
         [SerializeField] SpielerZone geldZone;
         [SerializeField] GridLager geld;
+        [Tooltip("Ziel fuer eingesammeltes Geld")]
+        [SerializeField] Transform kasse;
         [SerializeField] Kunde kundenVorlage;
         [SerializeField] Transform[] anreise;
         [SerializeField] Transform[] warteplaetze;
@@ -58,10 +60,12 @@ namespace ITWerkstatt.Stationen
             if (!b) return;
             geldTakt = 0.04f;
             int wert = W.geldProBuendel;
-            StartCoroutine(Flug.Fliege(b, () => sp.transform.position + Vector3.up * 1.1f, () => b.transform.rotation, 0.25f, 0.6f, () =>
+            Vector3 ziel = kasse ? kasse.position : sp.transform.position + Vector3.up * 1.1f;
+            StartCoroutine(Flug.Fliege(b, () => ziel, () => b.transform.rotation, 0.3f, 0.7f, () =>
             {
                 Spiel.I.Konto.Einzahlen(wert);
                 Spiel.I.Katalog.Freigeben(b);
+                if (kasse) StartCoroutine(Flug.Ploppen(kasse, 0.12f, 0.12f));
             }));
         }
 
