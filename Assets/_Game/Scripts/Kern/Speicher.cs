@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using ITWerkstatt.Ausbau;
 using ITWerkstatt.Items;
 using ITWerkstatt.Lagerung;
 using UnityEngine;
@@ -14,7 +15,7 @@ namespace ITWerkstatt.Kern
     [DefaultExecutionOrder(-500)]
     public class Speicher : MonoBehaviour
     {
-        const int Version = 1;
+        const int Version = 2;
         [SerializeField] float intervall = 10f;
 
         [Serializable]
@@ -27,6 +28,9 @@ namespace ITWerkstatt.Kern
             public List<int> skillStufen = new();
             public List<string> lagerIds = new();
             public List<string> lagerInhalte = new();
+            public List<string> kaufIds = new();
+            public List<long> kaufBezahlt = new();
+            public List<bool> kaufGekauft = new();
             public long zeitpunkt;
         }
 
@@ -74,6 +78,12 @@ namespace ITWerkstatt.Kern
                 s.skillIds.Add(kv.Key);
                 s.skillStufen.Add(kv.Value);
             }
+            foreach (var k in Kaufbar.Alle)
+            {
+                s.kaufIds.Add(k.Id);
+                s.kaufBezahlt.Add(k.Bezahlt);
+                s.kaufGekauft.Add(k.Gekauft);
+            }
             var typen = new List<ItemTyp>();
             foreach (var l in FindObjectsByType<Lager>(FindObjectsSortMode.None))
             {
@@ -99,7 +109,11 @@ namespace ITWerkstatt.Kern
 
         void Laden()
         {
-            if (!File.Exists(Pfad)) return;
+            if (!File.Exists(Pfad))
+            {
+                Spiel.I.Konto.Setzen(Spiel.I.Werte.startgeld);
+                return;
+            }
             Stand s;
             try { s = JsonUtility.FromJson<Stand>(File.ReadAllText(Pfad)); }
             catch (Exception e) { Debug.LogWarning($"Spielstand unlesbar, starte neu: {e.Message}"); return; }
@@ -110,6 +124,14 @@ namespace ITWerkstatt.Kern
             for (int i = 0; i < s.skillIds.Count && i < s.skillStufen.Count; i++)
                 Spiel.I.Skills.Setzen(s.skillIds[i], s.skillStufen[i]);
             Spiel.I.Skills.Neuberechnen();
+
+            // Erst Ausbauten anwenden, damit die Lager gekaufter Stationen aktiv sind
+            foreach (var k in Kaufbar.Alle)
+            {
+                int i = s.kaufIds.IndexOf(k.Id);
+                if (i >= 0) k.Setzen(i < s.kaufGekauft.Count && s.kaufGekauft[i], i < s.kaufBezahlt.Count ? s.kaufBezahlt[i] : 0);
+                else if (s.version < 2 && k.InAltstandGekauft) k.Setzen(true, 0);
+            }
 
             var lager = new Dictionary<string, Lager>();
             foreach (var l in FindObjectsByType<Lager>(FindObjectsSortMode.None))

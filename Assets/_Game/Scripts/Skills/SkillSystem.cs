@@ -12,6 +12,7 @@ namespace ITWerkstatt.Skills
         readonly SkillBaum baum;
         readonly Dictionary<string, int> stufen = new();
         readonly float[] summe = new float[Enum.GetValues(typeof(SkillEffekt)).Length];
+        readonly Dictionary<string, KeyValuePair<SkillEffekt, float>> extern_ = new();
 
         public event Action Geaendert;
         public SkillBaum Baum => baum;
@@ -55,6 +56,14 @@ namespace ITWerkstatt.Skills
 
         public IEnumerable<KeyValuePair<string, int>> Alle() => stufen;
 
+        /// <summary>Boni von ausserhalb des Baums, z. B. gekaufte Deko.</summary>
+        public void SetzeExtern(string quelle, SkillEffekt e, float wert)
+        {
+            if (wert == 0f) extern_.Remove(quelle);
+            else extern_[quelle] = new KeyValuePair<SkillEffekt, float>(e, wert);
+            Neuberechnen();
+        }
+
         public void Neuberechnen()
         {
             Array.Clear(summe, 0, summe.Length);
@@ -63,6 +72,7 @@ namespace ITWerkstatt.Skills
                 int st = Stufe(s.id);
                 if (st > 0) summe[(int)s.effekt] += s.wertProStufe * st;
             }
+            foreach (var kv in extern_.Values) summe[(int)kv.Key] += kv.Value;
             Geaendert?.Invoke();
         }
     }

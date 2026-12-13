@@ -30,6 +30,9 @@ namespace ITWerkstatt.Kern
         public int maxKunden = 3;
         public float kundenTempo = 2.6f;
 
+        [Header("Neues Spiel")]
+        public int startgeld = 30;
+
         [Header("Erfahrung")]
         public int xpZerlegen = 1;
         public int xpBauen = 2;
