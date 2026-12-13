@@ -1,0 +1,1 @@
+{ "name": "ITWerkstatt.Editor", "rootNamespace": "ITWerkstatt", "references": ["ITWerkstatt"], "includePlatforms": ["Editor"] }

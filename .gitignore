@@ -117,3 +117,8 @@ InitTestScene*.unity*
 .DS_Store
 *.blend1
 /ArtSource/*.png
+
+# Autocommit
+/tools/autocommit/commit.txt
+/tools/autocommit/log.txt
+/ArtSource/Captures/
