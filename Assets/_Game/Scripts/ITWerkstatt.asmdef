@@ -1,0 +1,1 @@
+{ "name": "ITWerkstatt", "rootNamespace": "ITWerkstatt", "references": ["Unity.InputSystem"], "autoReferenced": true }

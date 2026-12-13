@@ -121,3 +121,4 @@ InitTestScene*.unity*
 # Autocommit
 /tools/autocommit/commit.txt
 /tools/autocommit/log.txt
+/ArtSource/Captures/
