@@ -3,6 +3,7 @@ using System.Linq;
 using ITWerkstatt.Items;
 using ITWerkstatt.Kern;
 using ITWerkstatt.Lagerung;
+using ITWerkstatt.UI;
 using UnityEngine;
 
 namespace ITWerkstatt.Stationen
@@ -22,6 +23,7 @@ namespace ITWerkstatt.Stationen
         [SerializeField] Transform[] warteplaetze;
         [SerializeField] Transform[] abreise;
         [SerializeField] Color[] kundenFarben;
+        [SerializeField] StationsSchild schild;
 
         readonly List<Kunde> schlange = new();
         float spawnTimer = 1f, ablageTakt, geldTakt, zahlTimer;
@@ -39,6 +41,7 @@ namespace ITWerkstatt.Stationen
         {
             var sp = ablageZone.Spieler;
             if (!sp) { ablageTakt = 0f; return; }
+            if (schild && sp.Anzahl > 0 && sp.AnzahlVon(ItemTyp.PC) == 0) schild.Warnen();
             ablageTakt -= Time.deltaTime;
             if (ablageTakt > 0f || ware.Voll || sp.AnzahlVon(ItemTyp.PC) == 0) return;
             var pc = sp.Abgeben(ItemTyp.PC);

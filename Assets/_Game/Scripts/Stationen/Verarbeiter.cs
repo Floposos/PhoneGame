@@ -3,6 +3,7 @@ using ITWerkstatt.Items;
 using ITWerkstatt.Kern;
 using ITWerkstatt.Lagerung;
 using UnityEngine;
+using ITWerkstatt.UI;
 using UnityEngine.UI;
 
 namespace ITWerkstatt.Stationen
@@ -24,6 +25,7 @@ namespace ITWerkstatt.Stationen
         [SerializeField] Transform arbeitsPunkt;
         [SerializeField] Image fortschrittsAnzeige;
         [SerializeField] CanvasGroup anzeigeGruppe;
+        [SerializeField] StationsSchild schild;
 
         /// <summary>Wird spaeter von Skills wie "Akkuschrauber" erhoeht.</summary>
         public float TempoMultiplikator { get; set; } = 1f;
@@ -54,6 +56,9 @@ namespace ITWerkstatt.Stationen
         {
             var spieler = zone.Spieler;
             if (!spieler) { takt = 0f; return; }
+            // Falsche Ware dabei und hier gibt es nichts zu holen: Schild warnt
+            bool kannAbholen = ausgang.AnzahlVon(ausgabeTyp) > 0 && spieler.Akzeptiert(ausgabeTyp);
+            if (schild && spieler.Anzahl > 0 && spieler.AnzahlVon(eingabeTyp) == 0 && !kannAbholen) schild.Warnen();
             takt -= Time.deltaTime;
             if (takt > 0f) return;
 
