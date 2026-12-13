@@ -4,6 +4,7 @@ using ITWerkstatt.Kern;
 using ITWerkstatt.Lagerung;
 using UnityEngine;
 using ITWerkstatt.UI;
+using UnityEngine.Serialization;
 using UnityEngine.UI;
 
 namespace ITWerkstatt.Stationen
@@ -17,7 +18,10 @@ namespace ITWerkstatt.Stationen
         public enum Art { Zerlegen, Bauen }
 
         [SerializeField] Art art;
-        [SerializeField] SpielerZone zone;
+        [Tooltip("Hier legt der Spieler Eingangsware ab")]
+        [FormerlySerializedAs("zone")] [SerializeField] SpielerZone eingangsZone;
+        [Tooltip("Hier holt der Spieler fertige Ware ab")]
+        [SerializeField] SpielerZone ausgangsZone;
         [SerializeField] GridLager eingang;
         [SerializeField] GridLager ausgang;
         [SerializeField] ItemTyp eingabeTyp;
@@ -30,7 +34,7 @@ namespace ITWerkstatt.Stationen
         /// <summary>Wird spaeter von Skills wie "Akkuschrauber" erhoeht.</summary>
         public float TempoMultiplikator { get; set; } = 1f;
 
-        float takt, fortschritt;
+        float ablageTakt, abholTakt, fortschritt;
         bool arbeitet;
 
         Spielwerte W => Spiel.I.Werte;
@@ -54,26 +58,29 @@ namespace ITWerkstatt.Stationen
 
         void Austauschen()
         {
-            var spieler = zone.Spieler;
-            if (!spieler) { takt = 0f; return; }
-            // Falsche Ware dabei und hier gibt es nichts zu holen: Schild warnt
-            bool kannAbholen = ausgang.AnzahlVon(ausgabeTyp) > 0 && spieler.Akzeptiert(ausgabeTyp);
-            if (schild && spieler.Anzahl > 0 && spieler.AnzahlVon(eingabeTyp) == 0 && !kannAbholen) schild.Warnen();
-            takt -= Time.deltaTime;
-            if (takt > 0f) return;
+            Ablegen();
+            Abholen();
+        }
 
-            // Erst ablegen, dann abholen
-            if (spieler.AnzahlVon(eingabeTyp) > 0 && !eingang.Voll)
-            {
-                var it = spieler.Abgeben(eingabeTyp);
-                if (it) { eingang.Aufnehmen(it); takt = W.uebergabeTakt; }
-                return;
-            }
-            if (ausgang.AnzahlVon(ausgabeTyp) > 0 && spieler.Akzeptiert(ausgabeTyp))
-            {
-                var it = ausgang.Abgeben(ausgabeTyp);
-                if (it) { spieler.Aufnehmen(it); takt = W.uebergabeTakt; }
-            }
+        void Ablegen()
+        {
+            var spieler = eingangsZone.Spieler;
+            if (!spieler) { ablageTakt = 0f; return; }
+            if (schild && spieler.Anzahl > 0 && spieler.AnzahlVon(eingabeTyp) == 0) schild.Warnen();
+            ablageTakt -= Time.deltaTime;
+            if (ablageTakt > 0f || eingang.Voll || spieler.AnzahlVon(eingabeTyp) == 0) return;
+            var it = spieler.Abgeben(eingabeTyp);
+            if (it) { eingang.Aufnehmen(it); ablageTakt = W.uebergabeTakt; }
+        }
+
+        void Abholen()
+        {
+            var spieler = ausgangsZone.Spieler;
+            if (!spieler) { abholTakt = 0f; return; }
+            abholTakt -= Time.deltaTime;
+            if (abholTakt > 0f || ausgang.AnzahlVon(ausgabeTyp) == 0 || !spieler.Akzeptiert(ausgabeTyp)) return;
+            var it = ausgang.Abgeben(ausgabeTyp);
+            if (it) { spieler.Aufnehmen(it); abholTakt = W.uebergabeTakt; }
         }
 
         void Produzieren()
