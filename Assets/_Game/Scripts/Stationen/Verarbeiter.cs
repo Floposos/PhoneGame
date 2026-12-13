@@ -2,6 +2,7 @@ using System.Collections;
 using ITWerkstatt.Items;
 using ITWerkstatt.Kern;
 using ITWerkstatt.Lagerung;
+using ITWerkstatt.Skills;
 using UnityEngine;
 using ITWerkstatt.UI;
 using UnityEngine.Serialization;
@@ -40,7 +41,9 @@ namespace ITWerkstatt.Stationen
         Spielwerte W => Spiel.I.Werte;
         int EingabeProZyklus => art == Art.Bauen ? W.bauteileProPC : 1;
         int AusgabeProZyklus => art == Art.Zerlegen ? W.bauteileProSchrott : 1;
-        float Dauer => (art == Art.Zerlegen ? W.zerlegenDauer : W.bauenDauer) / Mathf.Max(0.1f, TempoMultiplikator);
+        float Dauer => (art == Art.Zerlegen ? W.zerlegenDauer : W.bauenDauer)
+            / Mathf.Max(0.1f, TempoMultiplikator * Spiel.Tempo(art == Art.Zerlegen ? SkillEffekt.ZerlegenTempo : SkillEffekt.BauenTempo));
+        float Takt => W.uebergabeTakt / Spiel.Tempo(SkillEffekt.UebergabeTempo);
 
         void Start()
         {
@@ -50,6 +53,9 @@ namespace ITWerkstatt.Stationen
 
         void Update()
         {
+            int lager = W.werkbankLager + Mathf.RoundToInt(Spiel.Wert(SkillEffekt.WerkbankLager));
+            eingang.SetzeKapazitaet(lager);
+            ausgang.SetzeKapazitaet(lager);
             Austauschen();
             Produzieren();
             if (fortschrittsAnzeige) fortschrittsAnzeige.fillAmount = arbeitet ? fortschritt / Dauer : 0f;
@@ -70,7 +76,7 @@ namespace ITWerkstatt.Stationen
             ablageTakt -= Time.deltaTime;
             if (ablageTakt > 0f || eingang.Voll || spieler.AnzahlVon(eingabeTyp) == 0) return;
             var it = spieler.Abgeben(eingabeTyp);
-            if (it) { eingang.Aufnehmen(it); ablageTakt = W.uebergabeTakt; }
+            if (it) { eingang.Aufnehmen(it); ablageTakt = Takt; }
         }
 
         void Abholen()
@@ -80,7 +86,7 @@ namespace ITWerkstatt.Stationen
             abholTakt -= Time.deltaTime;
             if (abholTakt > 0f || ausgang.AnzahlVon(ausgabeTyp) == 0 || !spieler.Akzeptiert(ausgabeTyp)) return;
             var it = ausgang.Abgeben(ausgabeTyp);
-            if (it) { spieler.Aufnehmen(it); abholTakt = W.uebergabeTakt; }
+            if (it) { spieler.Aufnehmen(it); abholTakt = Takt; }
         }
 
         void Produzieren()
@@ -89,7 +95,10 @@ namespace ITWerkstatt.Stationen
             {
                 if (eingang.AnzahlVon(eingabeTyp) < EingabeProZyklus) return;
                 if (ausgang.Anzahl + AusgabeProZyklus > ausgang.Kapazitaet) return;
-                for (int i = 0; i < EingabeProZyklus; i++)
+                int verbrauch = EingabeProZyklus;
+                // "Sparsam": Chance, beim Bauen eine Platine weniger zu brauchen
+                if (art == Art.Bauen && verbrauch > 1 && Random.value < Spiel.Wert(SkillEffekt.MaterialSparen)) verbrauch--;
+                for (int i = 0; i < verbrauch; i++)
                 {
                     var it = eingang.Abgeben(eingabeTyp);
                     if (it) StartCoroutine(Verbrauchen(it));
@@ -101,8 +110,13 @@ namespace ITWerkstatt.Stationen
             fortschritt += Time.deltaTime;
             if (fortschritt < Dauer) return;
             arbeitet = false;
-            for (int i = 0; i < AusgabeProZyklus; i++)
+            int menge = AusgabeProZyklus;
+            // "Ersatzteilauge": Chance auf ein Teil extra beim Zerlegen
+            if (art == Art.Zerlegen && Random.value < Spiel.Wert(SkillEffekt.BonusTeil)) menge++;
+            if (art == Art.Bauen && Random.value < Spiel.Wert(SkillEffekt.BauenDoppelt)) menge++;
+            for (int i = 0; i < menge && !ausgang.Voll; i++)
                 ausgang.Aufnehmen(Spiel.I.Katalog.Erzeuge(ausgabeTyp, arbeitsPunkt.position, arbeitsPunkt.rotation));
+            Spiel.I.XpGeben(art == Art.Zerlegen ? W.xpZerlegen : W.xpBauen);
         }
 
         IEnumerator Verbrauchen(Item it)

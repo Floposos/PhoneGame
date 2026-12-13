@@ -1,5 +1,6 @@
 using ITWerkstatt.Items;
 using ITWerkstatt.Kern;
+using ITWerkstatt.Skills;
 using ITWerkstatt.Spieler;
 using UnityEngine;
 
@@ -21,7 +22,16 @@ namespace ITWerkstatt.Lagerung
 
         public float KapazitaetsBonus { get; set; }
         public bool SortenMischen { get; set; }
-        public override int Kapazitaet => Mathf.RoundToInt(Spiel.I ? Spiel.I.Werte.traegerKapazitaet + KapazitaetsBonus : kapazitaet);
+        public override int Kapazitaet
+        {
+            get
+            {
+                if (!Spiel.I) return kapazitaet;
+                float k = Spiel.I.Werte.traegerKapazitaet + KapazitaetsBonus + Spiel.Wert(SkillEffekt.Kapazitaet);
+                if (Spiel.I.Skills.Aktiv(SkillEffekt.KapazitaetVerdoppeln)) k *= 2f;
+                return Mathf.RoundToInt(k);
+            }
+        }
 
         IBeweger beweger;
         Vector3 letzteGeschwindigkeit, auslenkung, auslenkTempo;
@@ -35,7 +45,7 @@ namespace ITWerkstatt.Lagerung
         public override bool Akzeptiert(ItemTyp typ)
         {
             if (Voll) return false;
-            if (SortenMischen || items.Count == 0) return true;
+            if (SortenMischen || Spiel.Wert(SkillEffekt.SortenMischen) > 0f || items.Count == 0) return true;
             return items[0].Typ == typ;
         }
 

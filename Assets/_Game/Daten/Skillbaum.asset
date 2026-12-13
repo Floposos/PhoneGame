@@ -1,0 +1,953 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 0}
+  m_Name: Skillbaum
+  m_EditorClassIdentifier: ITWerkstatt:ITWerkstatt.Skills:SkillBaum
+  skills:
+  - id: sneaker
+    name: Sneaker
+    beschreibung: "Bequeme Schuhe: du l\xE4ufst schneller."
+    ast: 0
+    stufen: 5
+    effekt: 1
+    wertProStufe: 0.05
+    kostenBasis: 4
+    kostenFaktor: 1.6
+    voraussetzung: 
+    voraussetzungStufe: 1
+    schluessel: 0
+    ausschluss: 
+    baldHinweis: 
+  - id: rucksack
+    name: "Gro\xDFer Rucksack"
+    beschreibung: "Mehr Platz auf dem R\xFCcken."
+    ast: 0
+    stufen: 5
+    effekt: 2
+    wertProStufe: 2
+    kostenBasis: 5
+    kostenFaktor: 1.7
+    voraussetzung: 
+    voraussetzungStufe: 1
+    schluessel: 0
+    ausschluss: 
+    baldHinweis: 
+  - id: magnethand
+    name: Magnethand
+    beschreibung: Bonus-Teile springen dir schon von weiter weg zu.
+    ast: 0
+    stufen: 3
+    effekt: 3
+    wertProStufe: 0.4
+    kostenBasis: 8
+    kostenFaktor: 1.7
+    voraussetzung: sneaker
+    voraussetzungStufe: 1
+    schluessel: 0
+    ausschluss: 
+    baldHinweis: 
+  - id: laufschuhe
+    name: Laufschuhe Pro
+    beschreibung: "Noch mehr Tempo f\xFCr lange Wege."
+    ast: 0
+    stufen: 5
+    effekt: 1
+    wertProStufe: 0.05
+    kostenBasis: 20
+    kostenFaktor: 1.6
+    voraussetzung: sneaker
+    voraussetzungStufe: 5
+    schluessel: 0
+    ausschluss: 
+    baldHinweis: 
+  - id: schnellgriff
+    name: Schnellgriff
+    beschreibung: Schneller aufladen und abladen.
+    ast: 0
+    stufen: 5
+    effekt: 4
+    wertProStufe: 0.15
+    kostenBasis: 6
+    kostenFaktor: 1.7
+    voraussetzung: rucksack
+    voraussetzungStufe: 1
+    schluessel: 0
+    ausschluss: 
+    baldHinweis: 
+  - id: schulterpolster
+    name: Schulterpolster
+    beschreibung: Noch mehr Platz im Stapel.
+    ast: 0
+    stufen: 5
+    effekt: 2
+    wertProStufe: 2
+    kostenBasis: 25
+    kostenFaktor: 1.6
+    voraussetzung: rucksack
+    voraussetzungStufe: 5
+    schluessel: 0
+    ausschluss: 
+    baldHinweis: 
+  - id: schrottradar
+    name: Schrottradar
+    beschreibung: "Bonus-Teile tauchen \xF6fter auf."
+    ast: 0
+    stufen: 5
+    effekt: 16
+    wertProStufe: 0.2
+    kostenBasis: 8
+    kostenFaktor: 1.7
+    voraussetzung: magnethand
+    voraussetzungStufe: 1
+    schluessel: 0
+    ausschluss: 
+    baldHinweis: 
+  - id: turbosohlen
+    name: Turbosohlen
+    beschreibung: Ein ordentlicher Tempo-Schub.
+    ast: 0
+    stufen: 3
+    effekt: 1
+    wertProStufe: 0.1
+    kostenBasis: 80
+    kostenFaktor: 1.8
+    voraussetzung: laufschuhe
+    voraussetzungStufe: 5
+    schluessel: 0
+    ausschluss: 
+    baldHinweis: 
+  - id: grifftechnik
+    name: Grifftechnik
+    beschreibung: Am Schrotthaufen schneller einsammeln.
+    ast: 0
+    stufen: 5
+    effekt: 15
+    wertProStufe: 0.15
+    kostenBasis: 6
+    kostenFaktor: 1.7
+    voraussetzung: schnellgriff
+    voraussetzungStufe: 2
+    schluessel: 0
+    ausschluss: 
+    baldHinweis: 
+  - id: sackkarre
+    name: Sackkarre
+    beschreibung: "Dein Stapel wird doppelt so gro\xDF."
+    ast: 0
+    stufen: 1
+    effekt: 5
+    wertProStufe: 1
+    kostenBasis: 120
+    kostenFaktor: 1
+    voraussetzung: schulterpolster
+    voraussetzungStufe: 3
+    schluessel: 1
+    ausschluss: 
+    baldHinweis: 
+  - id: schrottsammler
+    name: Schrottsammler
+    beschreibung: "Mehr Bonus-Teile gleichzeitig im Gel\xE4nde."
+    ast: 0
+    stufen: 4
+    effekt: 17
+    wertProStufe: 1
+    kostenBasis: 12
+    kostenFaktor: 1.8
+    voraussetzung: schrottradar
+    voraussetzungStufe: 2
+    schluessel: 0
+    ausschluss: 
+    baldHinweis: 
+  - id: eroller
+    name: E-Roller
+    beschreibung: Kurzer Sprint zwischen den Gebieten.
+    ast: 0
+    stufen: 3
+    effekt: 0
+    wertProStufe: 0
+    kostenBasis: 40
+    kostenFaktor: 1.8
+    voraussetzung: turbosohlen
+    voraussetzungStufe: 1
+    schluessel: 0
+    ausschluss: 
+    baldHinweis: Kommt mit Gebiet 2
+  - id: sortiergurt
+    name: Sortiergurt
+    beschreibung: Verschiedene Waren gleichzeitig tragen.
+    ast: 0
+    stufen: 1
+    effekt: 6
+    wertProStufe: 1
+    kostenBasis: 30
+    kostenFaktor: 1
+    voraussetzung: grifftechnik
+    voraussetzungStufe: 3
+    schluessel: 0
+    ausschluss: 
+    baldHinweis: 
+  - id: supermagnet
+    name: Supermagnet
+    beschreibung: "Bonus-Teile aus noch gr\xF6\xDFerer Entfernung."
+    ast: 0
+    stufen: 3
+    effekt: 3
+    wertProStufe: 0.4
+    kostenBasis: 40
+    kostenFaktor: 1.8
+    voraussetzung: schrottsammler
+    voraussetzungStufe: 2
+    schluessel: 0
+    ausschluss: 
+    baldHinweis: 
+  - id: drohne
+    name: Drohne
+    beschreibung: "Eine Drohne bringt dir selbstst\xE4ndig Teile."
+    ast: 0
+    stufen: 1
+    effekt: 0
+    wertProStufe: 0
+    kostenBasis: 200
+    kostenFaktor: 1
+    voraussetzung: eroller
+    voraussetzungStufe: 3
+    schluessel: 1
+    ausschluss: 
+    baldHinweis: Kommt mit Gebiet 2
+  - id: akkuschrauber
+    name: Akkuschrauber
+    beschreibung: Schneller zerlegen.
+    ast: 1
+    stufen: 5
+    effekt: 7
+    wertProStufe: 0.1
+    kostenBasis: 4
+    kostenFaktor: 1.6
+    voraussetzung: 
+    voraussetzungStufe: 1
+    schluessel: 0
+    ausschluss: 
+    baldHinweis: 
+  - id: loetkolben
+    name: "L\xF6tkolben"
+    beschreibung: Schneller PCs bauen.
+    ast: 1
+    stufen: 5
+    effekt: 8
+    wertProStufe: 0.1
+    kostenBasis: 4
+    kostenFaktor: 1.6
+    voraussetzung: 
+    voraussetzungStufe: 1
+    schluessel: 0
+    ausschluss: 
+    baldHinweis: 
+  - id: regal
+    name: Regalsystem
+    beschreibung: "Mehr Ablageplatz an den Werkb\xE4nken."
+    ast: 1
+    stufen: 5
+    effekt: 18
+    wertProStufe: 4
+    kostenBasis: 6
+    kostenFaktor: 1.6
+    voraussetzung: akkuschrauber
+    voraussetzungStufe: 1
+    schluessel: 0
+    ausschluss: 
+    baldHinweis: 
+  - id: schlagschrauber
+    name: Schlagschrauber
+    beschreibung: Zerlegen geht richtig flott.
+    ast: 1
+    stufen: 5
+    effekt: 7
+    wertProStufe: 0.15
+    kostenBasis: 25
+    kostenFaktor: 1.6
+    voraussetzung: akkuschrauber
+    voraussetzungStufe: 5
+    schluessel: 0
+    ausschluss: 
+    baldHinweis: 
+  - id: loetstation
+    name: "L\xF6tstation"
+    beschreibung: PCs entstehen deutlich schneller.
+    ast: 1
+    stufen: 5
+    effekt: 8
+    wertProStufe: 0.15
+    kostenBasis: 25
+    kostenFaktor: 1.6
+    voraussetzung: loetkolben
+    voraussetzungStufe: 5
+    schluessel: 0
+    ausschluss: 
+    baldHinweis: 
+  - id: sauber
+    name: Sauberer Arbeitsplatz
+    beschreibung: "Bessere Qualit\xE4t, h\xF6herer Verkaufspreis."
+    ast: 1
+    stufen: 5
+    effekt: 10
+    wertProStufe: 0.04
+    kostenBasis: 6
+    kostenFaktor: 1.7
+    voraussetzung: loetkolben
+    voraussetzungStufe: 2
+    schluessel: 0
+    ausschluss: 
+    baldHinweis: 
+  - id: grosslager
+    name: "Gro\xDFlager"
+    beschreibung: "Noch mehr Ablageplatz an den Werkb\xE4nken."
+    ast: 1
+    stufen: 3
+    effekt: 18
+    wertProStufe: 6
+    kostenBasis: 40
+    kostenFaktor: 1.8
+    voraussetzung: regal
+    voraussetzungStufe: 3
+    schluessel: 0
+    ausschluss: 
+    baldHinweis: 
+  - id: ersatzteilauge
+    name: Ersatzteilauge
+    beschreibung: Chance auf eine Platine extra beim Zerlegen.
+    ast: 1
+    stufen: 4
+    effekt: 9
+    wertProStufe: 0.05
+    kostenBasis: 10
+    kostenFaktor: 1.7
+    voraussetzung: schlagschrauber
+    voraussetzungStufe: 1
+    schluessel: 0
+    ausschluss: 
+    baldHinweis: 
+  - id: sparsam
+    name: Sparsam
+    beschreibung: Chance, beim Bauen eine Platine zu sparen.
+    ast: 1
+    stufen: 5
+    effekt: 25
+    wertProStufe: 0.06
+    kostenBasis: 12
+    kostenFaktor: 1.7
+    voraussetzung: loetstation
+    voraussetzungStufe: 1
+    schluessel: 0
+    ausschluss: 
+    baldHinweis: 
+  - id: uebertakten
+    name: "\xDCbertakten"
+    beschreibung: PCs bringen deutlich mehr Geld.
+    ast: 1
+    stufen: 3
+    effekt: 10
+    wertProStufe: 0.1
+    kostenBasis: 30
+    kostenFaktor: 1.9
+    voraussetzung: sauber
+    voraussetzungStufe: 3
+    schluessel: 0
+    ausschluss: 
+    baldHinweis: 
+  - id: recycling
+    name: Recycling-Profi
+    beschreibung: Noch mehr Chance auf Extra-Platinen.
+    ast: 1
+    stufen: 4
+    effekt: 9
+    wertProStufe: 0.05
+    kostenBasis: 35
+    kostenFaktor: 1.8
+    voraussetzung: ersatzteilauge
+    voraussetzungStufe: 4
+    schluessel: 0
+    ausschluss: 
+    baldHinweis: 
+  - id: praezision
+    name: "Pr\xE4zision"
+    beschreibung: Chance auf einen PC extra beim Bauen.
+    ast: 1
+    stufen: 5
+    effekt: 24
+    wertProStufe: 0.04
+    kostenBasis: 20
+    kostenFaktor: 1.8
+    voraussetzung: sparsam
+    voraussetzungStufe: 2
+    schluessel: 0
+    ausschluss: 
+    baldHinweis: 
+  - id: zweitewerkbank
+    name: Zweite Werkbank
+    beschreibung: "Ein zus\xE4tzlicher Arbeitsplatz."
+    ast: 1
+    stufen: 3
+    effekt: 0
+    wertProStufe: 0
+    kostenBasis: 60
+    kostenFaktor: 2
+    voraussetzung: grosslager
+    voraussetzungStufe: 2
+    schluessel: 0
+    ausschluss: 
+    baldHinweis: Kommt mit dem Ausbau
+  - id: meisterstueck
+    name: "Meisterst\xFCck"
+    beschreibung: Selten ein PC mit zehnfachem Wert.
+    ast: 1
+    stufen: 1
+    effekt: 0
+    wertProStufe: 0
+    kostenBasis: 200
+    kostenFaktor: 1
+    voraussetzung: uebertakten
+    voraussetzungStufe: 3
+    schluessel: 1
+    ausschluss: fliessband
+    baldHinweis: Kommt mit dem Ausbau
+  - id: fliessband
+    name: "Flie\xDFband"
+    beschreibung: Teile wandern automatisch weiter.
+    ast: 1
+    stufen: 1
+    effekt: 0
+    wertProStufe: 0
+    kostenBasis: 200
+    kostenFaktor: 1
+    voraussetzung: zweitewerkbank
+    voraussetzungStufe: 2
+    schluessel: 1
+    ausschluss: meisterstueck
+    baldHinweis: Kommt mit dem Ausbau
+  - id: kaffee
+    name: Kaffeemaschine
+    beschreibung: Alle arbeiten etwas schneller.
+    ast: 2
+    stufen: 5
+    effekt: 14
+    wertProStufe: 0.03
+    kostenBasis: 10
+    kostenFaktor: 1.7
+    voraussetzung: 
+    voraussetzungStufe: 1
+    schluessel: 0
+    ausschluss: 
+    baldHinweis: 
+  - id: pausenraum
+    name: Pausenraum
+    beschreibung: Mehr XP aus jeder Arbeit.
+    ast: 2
+    stufen: 5
+    effekt: 22
+    wertProStufe: 0.1
+    kostenBasis: 8
+    kostenFaktor: 1.7
+    voraussetzung: 
+    voraussetzungStufe: 1
+    schluessel: 0
+    ausschluss: 
+    baldHinweis: 
+  - id: azubi
+    name: Azubi
+    beschreibung: "Ein Helfer, der f\xFCr dich tr\xE4gt."
+    ast: 2
+    stufen: 3
+    effekt: 0
+    wertProStufe: 0
+    kostenBasis: 30
+    kostenFaktor: 2
+    voraussetzung: 
+    voraussetzungStufe: 1
+    schluessel: 0
+    ausschluss: 
+    baldHinweis: Kommt mit den Helfern
+  - id: siebtraeger
+    name: "Siebtr\xE4ger"
+    beschreibung: "Richtiger Espresso: alles l\xE4uft schneller."
+    ast: 2
+    stufen: 5
+    effekt: 14
+    wertProStufe: 0.04
+    kostenBasis: 40
+    kostenFaktor: 1.7
+    voraussetzung: kaffee
+    voraussetzungStufe: 5
+    schluessel: 0
+    ausschluss: 
+    baldHinweis: 
+  - id: weiterbildung
+    name: Weiterbildung
+    beschreibung: Noch mehr XP aus jeder Arbeit.
+    ast: 2
+    stufen: 5
+    effekt: 22
+    wertProStufe: 0.15
+    kostenBasis: 25
+    kostenFaktor: 1.7
+    voraussetzung: pausenraum
+    voraussetzungStufe: 5
+    schluessel: 0
+    ausschluss: 
+    baldHinweis: 
+  - id: ausbildung
+    name: Ausbildung
+    beschreibung: Helfer arbeiten schneller.
+    ast: 2
+    stufen: 5
+    effekt: 0
+    wertProStufe: 0
+    kostenBasis: 15
+    kostenFaktor: 1.6
+    voraussetzung: azubi
+    voraussetzungStufe: 1
+    schluessel: 0
+    ausschluss: 
+    baldHinweis: Kommt mit den Helfern
+  - id: technikerin
+    name: Technikerin
+    beschreibung: Eine Helferin, die repariert.
+    ast: 2
+    stufen: 3
+    effekt: 0
+    wertProStufe: 0
+    kostenBasis: 40
+    kostenFaktor: 2
+    voraussetzung: azubi
+    voraussetzungStufe: 2
+    schluessel: 0
+    ausschluss: 
+    baldHinweis: Kommt mit den Helfern
+  - id: teamevent
+    name: Teamevent
+    beschreibung: "Gute Stimmung: alles l\xE4uft schneller."
+    ast: 2
+    stufen: 3
+    effekt: 14
+    wertProStufe: 0.05
+    kostenBasis: 90
+    kostenFaktor: 1.9
+    voraussetzung: siebtraeger
+    voraussetzungStufe: 3
+    schluessel: 0
+    ausschluss: 
+    baldHinweis: 
+  - id: wissen
+    name: Wissensdatenbank
+    beschreibung: Helfer machen weniger Fehler.
+    ast: 2
+    stufen: 3
+    effekt: 0
+    wertProStufe: 0
+    kostenBasis: 25
+    kostenFaktor: 1.8
+    voraussetzung: ausbildung
+    voraussetzungStufe: 3
+    schluessel: 0
+    ausschluss: 
+    baldHinweis: Kommt mit den Helfern
+  - id: schichtplan
+    name: Schichtplan
+    beschreibung: "Die Werkstatt verdient offline l\xE4nger."
+    ast: 2
+    stufen: 4
+    effekt: 0
+    wertProStufe: 0
+    kostenBasis: 25
+    kostenFaktor: 1.8
+    voraussetzung: technikerin
+    voraussetzungStufe: 1
+    schluessel: 0
+    ausschluss: 
+    baldHinweis: Kommt mit Offline-Verdienst
+  - id: spezialisierung
+    name: Spezialisierung
+    beschreibung: Jeder Helfer bekommt eine Rolle.
+    ast: 2
+    stufen: 1
+    effekt: 0
+    wertProStufe: 0
+    kostenBasis: 120
+    kostenFaktor: 1
+    voraussetzung: wissen
+    voraussetzungStufe: 3
+    schluessel: 1
+    ausschluss: 
+    baldHinweis: Kommt mit den Helfern
+  - id: teamleitung
+    name: Teamleitung
+    beschreibung: Helfer verteilen ihre Aufgaben selbst.
+    ast: 2
+    stufen: 1
+    effekt: 0
+    wertProStufe: 0
+    kostenBasis: 200
+    kostenFaktor: 1
+    voraussetzung: spezialisierung
+    voraussetzungStufe: 1
+    schluessel: 1
+    ausschluss: 
+    baldHinweis: Kommt mit den Helfern
+  - id: preisschild
+    name: Preisschild
+    beschreibung: "H\xF6herer Verkaufspreis."
+    ast: 3
+    stufen: 5
+    effekt: 10
+    wertProStufe: 0.05
+    kostenBasis: 4
+    kostenFaktor: 1.6
+    voraussetzung: 
+    voraussetzungStufe: 1
+    schluessel: 0
+    ausschluss: 
+    baldHinweis: 
+  - id: ladentheke
+    name: "Gr\xF6\xDFere Theke"
+    beschreibung: Mehr PCs passen auf die Theke.
+    ast: 3
+    stufen: 4
+    effekt: 19
+    wertProStufe: 4
+    kostenBasis: 8
+    kostenFaktor: 1.7
+    voraussetzung: preisschild
+    voraussetzungStufe: 1
+    schluessel: 0
+    ausschluss: 
+    baldHinweis: 
+  - id: zweitekasse
+    name: Zweite Kasse
+    beschreibung: Kunden werden schneller bedient.
+    ast: 3
+    stufen: 2
+    effekt: 11
+    wertProStufe: 0.5
+    kostenBasis: 10
+    kostenFaktor: 2
+    voraussetzung: preisschild
+    voraussetzungStufe: 2
+    schluessel: 0
+    ausschluss: 
+    baldHinweis: 
+  - id: stammkunden
+    name: Stammkunden
+    beschreibung: Mehr Kunden kommen vorbei.
+    ast: 3
+    stufen: 4
+    effekt: 12
+    wertProStufe: 0.15
+    kostenBasis: 8
+    kostenFaktor: 1.7
+    voraussetzung: preisschild
+    voraussetzungStufe: 3
+    schluessel: 0
+    ausschluss: 
+    baldHinweis: 
+  - id: markenware
+    name: Markenware
+    beschreibung: "Deine PCs werden zur Marke: h\xF6herer Preis."
+    ast: 3
+    stufen: 5
+    effekt: 10
+    wertProStufe: 0.08
+    kostenBasis: 35
+    kostenFaktor: 1.7
+    voraussetzung: preisschild
+    voraussetzungStufe: 5
+    schluessel: 0
+    ausschluss: 
+    baldHinweis: 
+  - id: expresskasse
+    name: Expresskasse
+    beschreibung: Bezahlen geht noch schneller.
+    ast: 3
+    stufen: 3
+    effekt: 11
+    wertProStufe: 0.5
+    kostenBasis: 30
+    kostenFaktor: 1.9
+    voraussetzung: zweitekasse
+    voraussetzungStufe: 2
+    schluessel: 0
+    ausschluss: 
+    baldHinweis: 
+  - id: wartebereich
+    name: Wartebereich
+    beschreibung: Mehr Kunden stellen sich an.
+    ast: 3
+    stufen: 4
+    effekt: 20
+    wertProStufe: 1
+    kostenBasis: 12
+    kostenFaktor: 1.8
+    voraussetzung: stammkunden
+    voraussetzungStufe: 1
+    schluessel: 0
+    ausschluss: 
+    baldHinweis: 
+  - id: garantie
+    name: Garantie
+    beschreibung: Chance auf Trinkgeld beim Verkauf.
+    ast: 3
+    stufen: 3
+    effekt: 13
+    wertProStufe: 0.1
+    kostenBasis: 12
+    kostenFaktor: 1.8
+    voraussetzung: stammkunden
+    voraussetzungStufe: 2
+    schluessel: 0
+    ausschluss: 
+    baldHinweis: 
+  - id: werbung
+    name: Flyer verteilen
+    beschreibung: Noch mehr Kunden kommen vorbei.
+    ast: 3
+    stufen: 5
+    effekt: 12
+    wertProStufe: 0.1
+    kostenBasis: 25
+    kostenFaktor: 1.7
+    voraussetzung: stammkunden
+    voraussetzungStufe: 4
+    schluessel: 0
+    ausschluss: 
+    baldHinweis: 
+  - id: gratiskaffee
+    name: Gratis-Kaffee
+    beschreibung: Kunden kommen schneller zur Theke.
+    ast: 3
+    stufen: 4
+    effekt: 21
+    wertProStufe: 0.15
+    kostenBasis: 10
+    kostenFaktor: 1.7
+    voraussetzung: wartebereich
+    voraussetzungStufe: 1
+    schluessel: 0
+    ausschluss: 
+    baldHinweis: 
+  - id: glueckstreffer
+    name: "Gl\xFCckstreffer"
+    beschreibung: Chance, dass ein Kunde doppelt zahlt.
+    ast: 3
+    stufen: 5
+    effekt: 23
+    wertProStufe: 0.04
+    kostenBasis: 40
+    kostenFaktor: 1.8
+    voraussetzung: garantie
+    voraussetzungStufe: 3
+    schluessel: 0
+    ausschluss: 
+    baldHinweis: 
+  - id: auftragsbrett
+    name: Auftragsbrett
+    beschreibung: Ein Auftrag mehr zur Auswahl.
+    ast: 3
+    stufen: 3
+    effekt: 0
+    wertProStufe: 0
+    kostenBasis: 20
+    kostenFaktor: 1.8
+    voraussetzung: werbung
+    voraussetzungStufe: 1
+    schluessel: 0
+    ausschluss: 
+    baldHinweis: "Kommt mit den Auftr\xE4gen"
+  - id: onlineshop
+    name: Online-Shop
+    beschreibung: Verkaufen auch ohne Theke.
+    ast: 3
+    stufen: 1
+    effekt: 0
+    wertProStufe: 0
+    kostenBasis: 200
+    kostenFaktor: 1
+    voraussetzung: expresskasse
+    voraussetzungStufe: 2
+    schluessel: 1
+    ausschluss: wartungsvertrag
+    baldHinweis: Kommt mit dem Ausbau
+  - id: verhandeln
+    name: Verhandeln
+    beschreibung: "Auftr\xE4ge bringen mehr."
+    ast: 3
+    stufen: 5
+    effekt: 0
+    wertProStufe: 0
+    kostenBasis: 15
+    kostenFaktor: 1.7
+    voraussetzung: auftragsbrett
+    voraussetzungStufe: 1
+    schluessel: 0
+    ausschluss: 
+    baldHinweis: "Kommt mit den Auftr\xE4gen"
+  - id: wartungsvertrag
+    name: Wartungsvertrag
+    beschreibung: Dauerhafte Einnahmen pro Firmenkunde.
+    ast: 3
+    stufen: 1
+    effekt: 0
+    wertProStufe: 0
+    kostenBasis: 200
+    kostenFaktor: 1
+    voraussetzung: verhandeln
+    voraussetzungStufe: 5
+    schluessel: 1
+    ausschluss: onlineshop
+    baldHinweis: "Kommt mit den Auftr\xE4gen"
+  - id: ticketsystem
+    name: Ticketsystem
+    beschreibung: 'Ordnung bringt Erfahrung: mehr XP.'
+    ast: 4
+    stufen: 5
+    effekt: 22
+    wertProStufe: 0.05
+    kostenBasis: 10
+    kostenFaktor: 1.7
+    voraussetzung: 
+    voraussetzungStufe: 1
+    schluessel: 0
+    ausschluss: 
+    baldHinweis: 
+  - id: onlinebanking
+    name: Online-Banking
+    beschreibung: Geld wandert von selbst in die Kasse.
+    ast: 4
+    stufen: 4
+    effekt: 26
+    wertProStufe: 0.5
+    kostenBasis: 15
+    kostenFaktor: 1.8
+    voraussetzung: 
+    voraussetzungStufe: 1
+    schluessel: 0
+    ausschluss: 
+    baldHinweis: 
+  - id: monitoring
+    name: Monitoring
+    beschreibung: "Du siehst Engp\xE4sse fr\xFCher: alles etwas schneller."
+    ast: 4
+    stufen: 5
+    effekt: 14
+    wertProStufe: 0.02
+    kostenBasis: 20
+    kostenFaktor: 1.7
+    voraussetzung: ticketsystem
+    voraussetzungStufe: 2
+    schluessel: 0
+    ausschluss: 
+    baldHinweis: 
+  - id: schrottboerse
+    name: "Schrottb\xF6rse"
+    beschreibung: "Bonus-Teile tauchen viel \xF6fter auf."
+    ast: 4
+    stufen: 3
+    effekt: 16
+    wertProStufe: 0.3
+    kostenBasis: 30
+    kostenFaktor: 1.8
+    voraussetzung: ticketsystem
+    voraussetzungStufe: 2
+    schluessel: 0
+    ausschluss: 
+    baldHinweis: 
+  - id: warenwirtschaft
+    name: Warenwirtschaft
+    beschreibung: Noch mehr Platz auf der Theke.
+    ast: 4
+    stufen: 3
+    effekt: 19
+    wertProStufe: 4
+    kostenBasis: 25
+    kostenFaktor: 1.8
+    voraussetzung: ticketsystem
+    voraussetzungStufe: 3
+    schluessel: 0
+    ausschluss: 
+    baldHinweis: 
+  - id: kartenzahlung
+    name: Kartenzahlung
+    beschreibung: Geld kommt viel schneller automatisch in die Kasse.
+    ast: 4
+    stufen: 3
+    effekt: 26
+    wertProStufe: 1
+    kostenBasis: 50
+    kostenFaktor: 1.8
+    voraussetzung: onlinebanking
+    voraussetzungStufe: 4
+    schluessel: 0
+    ausschluss: 
+    baldHinweis: 
+  - id: fernwartung
+    name: Fernwartung
+    beschreibung: "Tickets l\xF6sen, ohne hinzulaufen."
+    ast: 4
+    stufen: 3
+    effekt: 0
+    wertProStufe: 0
+    kostenBasis: 40
+    kostenFaktor: 1.9
+    voraussetzung: monitoring
+    voraussetzungStufe: 3
+    schluessel: 0
+    ausschluss: 
+    baldHinweis: Kommt mit Gebiet 3
+  - id: server
+    name: Eigener Server
+    beschreibung: Ein kleiner Bonus auf alles.
+    ast: 4
+    stufen: 5
+    effekt: 0
+    wertProStufe: 0
+    kostenBasis: 40
+    kostenFaktor: 1.8
+    voraussetzung: monitoring
+    voraussetzungStufe: 5
+    schluessel: 0
+    ausschluss: 
+    baldHinweis: Kommt mit Gebiet 4
+  - id: kiassistent
+    name: KI-Assistent
+    beschreibung: "Sortiert Auftr\xE4ge nach Gewinn."
+    ast: 4
+    stufen: 1
+    effekt: 0
+    wertProStufe: 0
+    kostenBasis: 200
+    kostenFaktor: 1
+    voraussetzung: server
+    voraussetzungStufe: 3
+    schluessel: 1
+    ausschluss: 
+    baldHinweis: Kommt mit Gebiet 4
+  - id: vollautomatik
+    name: Vollautomatik
+    beschreibung: "Ein Gebiet l\xE4uft allein weiter."
+    ast: 4
+    stufen: 1
+    effekt: 0
+    wertProStufe: 0
+    kostenBasis: 300
+    kostenFaktor: 1
+    voraussetzung: kiassistent
+    voraussetzungStufe: 1
+    schluessel: 1
+    ausschluss: 
+    baldHinweis: Kommt mit Gebiet 5

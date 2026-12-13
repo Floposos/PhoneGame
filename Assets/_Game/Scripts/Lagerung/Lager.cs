@@ -15,6 +15,10 @@ namespace ITWerkstatt.Lagerung
         [SerializeField] protected int kapazitaet = 12;
         [SerializeField] protected float flugDauer = 0.28f;
         [SerializeField] protected float flugBogen = 0.8f;
+        [Tooltip("Eindeutiger Name fuer den Speicherstand, leer = wird nicht gespeichert")]
+        [SerializeField] string speicherId;
+
+        public string SpeicherId => speicherId;
 
         protected readonly List<Item> items = new();
 
@@ -54,6 +58,22 @@ namespace ITWerkstatt.Lagerung
                     Gelandet(item);
                 }));
             Geaendert?.Invoke();
+        }
+
+        /// <summary>Ohne Flug direkt auf seinen Platz legen (Laden des Spielstands).</summary>
+        public void SofortAufnehmen(Item item)
+        {
+            items.Add(item);
+            item.transform.SetParent(Anker, false);
+            item.transform.localPosition = SlotPosition(items.Count - 1);
+            item.transform.localRotation = SlotRotation(items.Count - 1);
+            Geaendert?.Invoke();
+        }
+
+        /// <summary>Alle Items fuer den Speicherstand (auch die gerade fliegenden).</summary>
+        public void Inhalt(System.Collections.Generic.List<ItemTyp> ziel)
+        {
+            foreach (var i in items) ziel.Add(i.Typ);
         }
 
         /// <summary>Oberstes gelandetes Item dieses Typs herausnehmen, oder null.</summary>

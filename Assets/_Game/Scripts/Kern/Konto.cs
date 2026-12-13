@@ -15,6 +15,12 @@ namespace ITWerkstatt.Kern
             Geaendert?.Invoke(Betrag);
         }
 
+        public void Setzen(long betrag)
+        {
+            Betrag = betrag < 0 ? 0 : betrag;
+            Geaendert?.Invoke(Betrag);
+        }
+
         public bool Ausgeben(long betrag)
         {
             if (betrag < 0 || Betrag < betrag) return false;

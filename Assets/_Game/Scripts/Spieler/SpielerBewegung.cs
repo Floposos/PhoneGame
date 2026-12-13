@@ -1,3 +1,5 @@
+using ITWerkstatt.Kern;
+using ITWerkstatt.Skills;
 using ITWerkstatt.Steuerung;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -16,7 +18,7 @@ namespace ITWerkstatt.Spieler
 
         /// <summary>Wird spaeter von Skills wie "Sneaker" erhoeht.</summary>
         public float TempoMultiplikator { get; set; } = 1f;
-        public float MaxTempo => grundTempo * TempoMultiplikator;
+        public float MaxTempo => grundTempo * TempoMultiplikator * Spiel.Tempo(SkillEffekt.LaufTempo);
         /// <summary>Tatsaechliche Bodengeschwindigkeit (nach Kollisionen).</summary>
         public Vector3 Geschwindigkeit { get; private set; }
 

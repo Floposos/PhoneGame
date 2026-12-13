@@ -1,5 +1,6 @@
 using ITWerkstatt.Items;
 using ITWerkstatt.Kern;
+using ITWerkstatt.Skills;
 using UnityEngine;
 
 namespace ITWerkstatt.Stationen
@@ -22,7 +23,7 @@ namespace ITWerkstatt.Stationen
             var p = austritt ? austritt.position : transform.position;
             var item = Spiel.I.Katalog.Erzeuge(typ, p, Quaternion.Euler(0f, Random.Range(0f, 360f), 0f));
             spieler.Aufnehmen(item);
-            takt = Spiel.I.Werte.sammelTakt;
+            takt = Spiel.I.Werte.sammelTakt / (Spiel.Tempo(SkillEffekt.SammelTempo) + Spiel.Wert(SkillEffekt.UebergabeTempo));
         }
     }
 }
