@@ -1,1 +1,10 @@
-{ "name": "ITWerkstatt", "rootNamespace": "ITWerkstatt", "references": ["Unity.InputSystem"], "autoReferenced": true }
+{
+  "name": "ITWerkstatt",
+  "rootNamespace": "ITWerkstatt",
+  "references": [
+    "Unity.InputSystem",
+    "UnityEngine.UI",
+    "Unity.Cinemachine"
+  ],
+  "autoReferenced": true
+}
