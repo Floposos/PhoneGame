@@ -28,6 +28,9 @@ namespace ITWerkstatt.Art
             // Umgebung
             { "floor",   "#B9C9DE" }, { "floor2",  "#A6B8D0" }, { "sky",   "#DDE8FF" },
             { "shadow",  "#6B7A8F" },
+            // Level
+            { "wall",    "#F3E3C7" }, { "wall2",   "#E2CBA6" }, { "asphalt", "#7D8798" },
+            { "grass",   "#7CC46B" }, { "plant",   "#4FA36B" },
         };
 
         public static Color Get(string key)
