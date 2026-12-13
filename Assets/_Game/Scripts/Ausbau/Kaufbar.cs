@@ -40,6 +40,8 @@ namespace ITWerkstatt.Ausbau
         [SerializeField] Image fuellung;
 
         public static readonly List<Kaufbar> Alle = new();
+        /// <summary>Etwas wurde gekauft oder aus dem Spielstand gesetzt (z. B. NavMesh neu bauen).</summary>
+        public static event System.Action<Kaufbar> Veraendert;
 
         public string Id => id;
         public bool InAltstandGekauft => inAltstandGekauft;
@@ -69,6 +71,7 @@ namespace ITWerkstatt.Ausbau
             Gekauft = gekauft;
             Bezahlt = gekauft ? preis : Mathf.Clamp((int)bezahlt, 0, preis);
             Anwenden(false);
+            Veraendert?.Invoke(this);
         }
 
         void Update()
@@ -99,6 +102,7 @@ namespace ITWerkstatt.Ausbau
             Gekauft = true;
             Bezahlt = preis;
             Anwenden(true);
+            Veraendert?.Invoke(this);
             var sp = FindFirstObjectByType<Speicher>();
             if (sp) sp.Speichern();
         }

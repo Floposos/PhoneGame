@@ -12,7 +12,8 @@ namespace ITWerkstatt.Skills
         Keiner, LaufTempo, Kapazitaet, SammelRadius, UebergabeTempo, KapazitaetVerdoppeln, SortenMischen,
         ZerlegenTempo, BauenTempo, BonusTeil, Verkaufspreis, BedienTempo, KundenAndrang, Trinkgeld, AllesTempo,
         SammelTempo, BonusIntervall, BonusMenge, WerkbankLager, ThekenLager, MaxKunden, KundenTempo,
-        XpBonus, GeldSegen, BauenDoppelt, MaterialSparen, GeldAutomatik
+        XpBonus, GeldSegen, BauenDoppelt, MaterialSparen, GeldAutomatik,
+        HelferPlaetze, HelferTempo, HelferGeschick, KursRabatt
     }
 
     [Serializable]
@@ -48,6 +49,7 @@ namespace ITWerkstatt.Skills
                 SkillEffekt.Kapazitaet or SkillEffekt.WerkbankLager or SkillEffekt.ThekenLager => $"+{w:0} Plätze",
                 SkillEffekt.BonusMenge => $"+{w:0} Bonus-Teile",
                 SkillEffekt.MaxKunden => $"+{w:0} Kunden",
+                SkillEffekt.HelferPlaetze => $"+{w:0} Helferplatz",
                 SkillEffekt.GeldAutomatik => $"{w:0.#} Bündel/s automatisch",
                 SkillEffekt.BonusTeil or SkillEffekt.Trinkgeld or SkillEffekt.GeldSegen or SkillEffekt.BauenDoppelt or SkillEffekt.MaterialSparen => $"{w * 100f:0} % Chance",
                 SkillEffekt.SammelRadius => $"+{w:0.0} m",

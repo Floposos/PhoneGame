@@ -4,6 +4,7 @@ using System.IO;
 using ITWerkstatt.Ausbau;
 using ITWerkstatt.Items;
 using ITWerkstatt.Lagerung;
+using ITWerkstatt.Personal;
 using UnityEngine;
 
 namespace ITWerkstatt.Kern
@@ -15,7 +16,7 @@ namespace ITWerkstatt.Kern
     [DefaultExecutionOrder(-500)]
     public class Speicher : MonoBehaviour
     {
-        const int Version = 2;
+        const int Version = 3;
         [SerializeField] float intervall = 10f;
 
         [Serializable]
@@ -31,6 +32,7 @@ namespace ITWerkstatt.Kern
             public List<string> kaufIds = new();
             public List<long> kaufBezahlt = new();
             public List<bool> kaufGekauft = new();
+            public string team = "";
             public long zeitpunkt;
         }
 
@@ -84,6 +86,7 @@ namespace ITWerkstatt.Kern
                 s.kaufBezahlt.Add(k.Bezahlt);
                 s.kaufGekauft.Add(k.Gekauft);
             }
+            if (Team.I) s.team = Team.I.Speichern();
             var typen = new List<ItemTyp>();
             foreach (var l in FindObjectsByType<Lager>(FindObjectsSortMode.None))
             {
@@ -132,6 +135,8 @@ namespace ITWerkstatt.Kern
                 if (i >= 0) k.Setzen(i < s.kaufGekauft.Count && s.kaufGekauft[i], i < s.kaufBezahlt.Count ? s.kaufBezahlt[i] : 0);
                 else if (s.version < 2 && k.InAltstandGekauft) k.Setzen(true, 0);
             }
+
+            if (Team.I) Team.I.Laden(s.team);
 
             var lager = new Dictionary<string, Lager>();
             foreach (var l in FindObjectsByType<Lager>(FindObjectsSortMode.None))

@@ -463,18 +463,18 @@ MonoBehaviour:
     baldHinweis: 
   - id: azubi
     name: Azubi
-    beschreibung: "Ein Helfer, der f\xFCr dich tr\xE4gt."
+    beschreibung: "Ein Helferplatz mehr. Wer tr\xE4gt, wird nicht gefragt."
     ast: 2
     stufen: 3
-    effekt: 0
-    wertProStufe: 0
+    effekt: 27
+    wertProStufe: 1
     kostenBasis: 30
     kostenFaktor: 2
     voraussetzung: 
     voraussetzungStufe: 1
     schluessel: 0
     ausschluss: 
-    baldHinweis: Kommt mit den Helfern
+    baldHinweis: 
   - id: siebtraeger
     name: "Siebtr\xE4ger"
     beschreibung: "Richtiger Espresso: alles l\xE4uft schneller."
@@ -505,32 +505,32 @@ MonoBehaviour:
     baldHinweis: 
   - id: ausbildung
     name: Ausbildung
-    beschreibung: Helfer arbeiten schneller.
+    beschreibung: Helfer laufen und arbeiten schneller.
     ast: 2
     stufen: 5
-    effekt: 0
-    wertProStufe: 0
+    effekt: 28
+    wertProStufe: 0.08
     kostenBasis: 15
     kostenFaktor: 1.6
     voraussetzung: azubi
     voraussetzungStufe: 1
     schluessel: 0
     ausschluss: 
-    baldHinweis: Kommt mit den Helfern
+    baldHinweis: 
   - id: technikerin
     name: Technikerin
-    beschreibung: Eine Helferin, die repariert.
+    beschreibung: "Noch ein Helferplatz, diesmal f\xFCr Fachkr\xE4fte."
     ast: 2
     stufen: 3
-    effekt: 0
-    wertProStufe: 0
+    effekt: 27
+    wertProStufe: 1
     kostenBasis: 40
     kostenFaktor: 2
     voraussetzung: azubi
     voraussetzungStufe: 2
     schluessel: 0
     ausschluss: 
-    baldHinweis: Kommt mit den Helfern
+    baldHinweis: 
   - id: teamevent
     name: Teamevent
     beschreibung: "Gute Stimmung: alles l\xE4uft schneller."
@@ -547,18 +547,18 @@ MonoBehaviour:
     baldHinweis: 
   - id: wissen
     name: Wissensdatenbank
-    beschreibung: Helfer machen weniger Fehler.
+    beschreibung: Helfer arbeiten geschickter (Werkbank, Kasse, Theke).
     ast: 2
     stufen: 3
-    effekt: 0
-    wertProStufe: 0
+    effekt: 29
+    wertProStufe: 0.1
     kostenBasis: 25
     kostenFaktor: 1.8
     voraussetzung: ausbildung
     voraussetzungStufe: 3
     schluessel: 0
     ausschluss: 
-    baldHinweis: Kommt mit den Helfern
+    baldHinweis: 
   - id: schichtplan
     name: Schichtplan
     beschreibung: "Die Werkstatt verdient offline l\xE4nger."
@@ -575,32 +575,32 @@ MonoBehaviour:
     baldHinweis: Kommt mit Offline-Verdienst
   - id: spezialisierung
     name: Spezialisierung
-    beschreibung: Jeder Helfer bekommt eine Rolle.
+    beschreibung: 'Jeder Helfer ist Profi in seiner Rolle: +25 % Geschick.'
     ast: 2
     stufen: 1
-    effekt: 0
-    wertProStufe: 0
+    effekt: 29
+    wertProStufe: 0.25
     kostenBasis: 120
     kostenFaktor: 1
     voraussetzung: wissen
     voraussetzungStufe: 3
     schluessel: 1
     ausschluss: 
-    baldHinweis: Kommt mit den Helfern
+    baldHinweis: 
   - id: teamleitung
     name: Teamleitung
-    beschreibung: Helfer verteilen ihre Aufgaben selbst.
+    beschreibung: Kurse dauern halb so lang und kosten ein Viertel weniger.
     ast: 2
     stufen: 1
-    effekt: 0
-    wertProStufe: 0
+    effekt: 30
+    wertProStufe: 1
     kostenBasis: 200
     kostenFaktor: 1
     voraussetzung: spezialisierung
     voraussetzungStufe: 1
     schluessel: 1
     ausschluss: 
-    baldHinweis: Kommt mit den Helfern
+    baldHinweis: 
   - id: preisschild
     name: Preisschild
     beschreibung: "H\xF6herer Verkaufspreis."
