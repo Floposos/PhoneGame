@@ -1,5 +1,6 @@
 using ITWerkstatt.Items;
 using ITWerkstatt.Kern;
+using ITWerkstatt.Skills;
 using ITWerkstatt.Spieler;
 using UnityEngine;
 
@@ -20,8 +21,23 @@ namespace ITWerkstatt.Lagerung
         [SerializeField] float turmBiegung = 0.04f;
 
         public float KapazitaetsBonus { get; set; }
+        /// <summary>Helfer haben eigene Werte statt der Spieler-Skills.</summary>
+        public bool IstHelfer { get; set; }
+        public int HelferKapazitaet { get; set; } = 3;
+        /// <summary>Kassierer bringen etwas mehr Geld rein.</summary>
+        public float GeldBonus { get; set; }
         public bool SortenMischen { get; set; }
-        public override int Kapazitaet => Mathf.RoundToInt(Spiel.I ? Spiel.I.Werte.traegerKapazitaet + KapazitaetsBonus : kapazitaet);
+        public override int Kapazitaet
+        {
+            get
+            {
+                if (IstHelfer) return HelferKapazitaet;
+                if (!Spiel.I) return kapazitaet;
+                float k = Spiel.I.Werte.traegerKapazitaet + KapazitaetsBonus + Spiel.Wert(SkillEffekt.Kapazitaet);
+                if (Spiel.I.Skills.Aktiv(SkillEffekt.KapazitaetVerdoppeln)) k *= 2f;
+                return Mathf.RoundToInt(k);
+            }
+        }
 
         IBeweger beweger;
         Vector3 letzteGeschwindigkeit, auslenkung, auslenkTempo;
@@ -32,10 +48,12 @@ namespace ITWerkstatt.Lagerung
             beweger = bewegungsQuelle as IBeweger;
         }
 
+        public void SetzeBeweger(IBeweger b) => beweger = b;
+
         public override bool Akzeptiert(ItemTyp typ)
         {
             if (Voll) return false;
-            if (SortenMischen || items.Count == 0) return true;
+            if (SortenMischen || Spiel.Wert(SkillEffekt.SortenMischen) > 0f || items.Count == 0) return true;
             return items[0].Typ == typ;
         }
 

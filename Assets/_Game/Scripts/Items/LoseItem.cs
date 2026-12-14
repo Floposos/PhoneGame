@@ -6,8 +6,16 @@ namespace ITWerkstatt.Items
     /// <summary>Schwebt und dreht sich, bis der Spieler daruebergeht und Platz hat.</summary>
     public class LoseItem : MonoBehaviour
     {
+        public static readonly System.Collections.Generic.List<LoseItem> Alle = new();
+
         Item item;
         float zeit;
+
+        public ItemTyp Typ => item ? item.Typ : ItemTyp.Schrott;
+        public bool Frei => item != null;
+
+        void OnEnable() => Alle.Add(this);
+        void OnDisable() => Alle.Remove(this);
 
         public void Einrichten(Item i) { item = i; zeit = Random.value * 5f; }
 

@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using ITWerkstatt.Kern;
 using ITWerkstatt.Lagerung;
+using ITWerkstatt.Skills;
 using UnityEngine;
 
 namespace ITWerkstatt.Items
@@ -20,8 +21,8 @@ namespace ITWerkstatt.Items
         {
             aktiv.RemoveAll(g => g == null);
             timer -= Time.deltaTime;
-            if (timer > 0f || aktiv.Count >= Spiel.I.Werte.maxBonus || flaechen.Length == 0) return;
-            timer = Spiel.I.Werte.bonusIntervall;
+            if (timer > 0f || aktiv.Count >= Spiel.I.Werte.maxBonus + Mathf.RoundToInt(Spiel.Wert(SkillEffekt.BonusMenge)) || flaechen.Length == 0) return;
+            timer = Spiel.I.Werte.bonusIntervall / (1f + Spiel.Wert(SkillEffekt.BonusIntervall));
             for (int versuch = 0; versuch < 10; versuch++)
             {
                 var f = flaechen[Random.Range(0, flaechen.Length)];
@@ -43,7 +44,7 @@ namespace ITWerkstatt.Items
             var huelle = new GameObject("Bonus_" + typ);
             huelle.transform.position = p;
             var col = huelle.AddComponent<SphereCollider>();
-            col.isTrigger = true; col.radius = 0.6f; col.center = Vector3.up * 0.4f;
+            col.isTrigger = true; col.radius = 0.6f + Spiel.Wert(SkillEffekt.SammelRadius); col.center = Vector3.up * 0.4f;
             var rb = huelle.AddComponent<Rigidbody>();
             rb.isKinematic = true; rb.useGravity = false;
             var item = Spiel.I.Katalog.Erzeuge(typ, p, Quaternion.identity);

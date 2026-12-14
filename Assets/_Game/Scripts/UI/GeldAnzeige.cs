@@ -4,25 +4,27 @@ using UnityEngine;
 
 namespace ITWerkstatt.UI
 {
-    /// <summary>Zaehlt den Kontostand sichtbar hoch und ploppt bei Einnahmen kurz auf.</summary>
+    /// <summary>Zaehlt den Kontostand (Geld oder XP) sichtbar hoch und ploppt bei Einnahmen kurz auf.</summary>
     public class GeldAnzeige : MonoBehaviour
     {
+        [SerializeField] bool erfahrung;
         [SerializeField] TMP_Text text;
         [SerializeField] RectTransform puls;
 
+        Konto K => erfahrung ? Spiel.I.Erfahrung : Spiel.I.Konto;
         double angezeigt;
         float plopp;
 
         void Start()
         {
-            Spiel.I.Konto.Geaendert += _ => plopp = 1f;
-            angezeigt = Spiel.I.Konto.Betrag;
+            K.Geaendert += _ => plopp = 1f;
+            angezeigt = K.Betrag;
             Schreiben();
         }
 
         void Update()
         {
-            long ziel = Spiel.I.Konto.Betrag;
+            long ziel = K.Betrag;
             if (System.Math.Abs(ziel - angezeigt) > 0.5)
             {
                 angezeigt = System.Math.Abs(ziel - angezeigt) < 1.0 ? ziel : angezeigt + (ziel - angezeigt) * Mathf.Min(1f, Time.deltaTime * 10f);

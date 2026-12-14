@@ -30,6 +30,14 @@ namespace ITWerkstatt.Kern
         public int maxKunden = 3;
         public float kundenTempo = 2.6f;
 
+        [Header("Neues Spiel")]
+        public int startgeld = 30;
+
+        [Header("Erfahrung")]
+        public int xpZerlegen = 1;
+        public int xpBauen = 2;
+        public int xpVerkauf = 3;
+
         [Header("Bonus-Schrott")]
         public float bonusIntervall = 6f;
         public int maxBonus = 4;
