@@ -104,8 +104,11 @@ namespace ITWerkstatt.UI
             panelGruppe = panel.gameObject.AddComponent<CanvasGroup>();
 
             blatt = Rect("Blatt", panel);
-            blatt.anchorMin = Vector2.zero; blatt.anchorMax = Vector2.one;
-            blatt.offsetMin = new Vector2(30, 60); blatt.offsetMax = new Vector2(-30, -140);
+            // Kleiner und mittig, damit rundherum noch etwas vom Spiel zu sehen ist
+            blatt.anchorMin = blatt.anchorMax = new Vector2(0.5f, 0.5f);
+            blatt.pivot = new Vector2(0.5f, 0.5f);
+            blatt.sizeDelta = new Vector2(960f, 1760f);
+            blatt.anchoredPosition = new Vector2(0f, 20f);
             Bild(blatt, pille, Dunkel, true);
 
             var titel = Text(blatt, "TEAM", 76, Color.white, TextAlignmentOptions.MidlineLeft);

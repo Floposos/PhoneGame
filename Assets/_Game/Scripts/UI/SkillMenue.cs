@@ -56,10 +56,11 @@ namespace ITWerkstatt.UI
         {
             BaueKnopf();
             BauePanel();
+            // Sofort verstecken: auch wenn beim Fuellen etwas schiefgeht, steht das Menue nicht beim Start offen
+            panel.gameObject.SetActive(false);
             S.Geaendert += Aktualisieren;
             Xp.Geaendert += _ => Aktualisieren();
             ZeigeAst(SkillAst.Traeger);
-            panel.gameObject.SetActive(false);
         }
 
         void Update()
@@ -101,8 +102,11 @@ namespace ITWerkstatt.UI
             panelGruppe = panel.gameObject.AddComponent<CanvasGroup>();
 
             var blatt = Rect("Blatt", panel);
-            blatt.anchorMin = Vector2.zero; blatt.anchorMax = Vector2.one;
-            blatt.offsetMin = new Vector2(30, 60); blatt.offsetMax = new Vector2(-30, -140);
+            // Kleiner und mittig, damit rundherum noch etwas vom Spiel zu sehen ist
+            blatt.anchorMin = blatt.anchorMax = new Vector2(0.5f, 0.5f);
+            blatt.pivot = new Vector2(0.5f, 0.5f);
+            blatt.sizeDelta = new Vector2(960f, 1640f);
+            blatt.anchoredPosition = new Vector2(0f, 20f);
             Bild(blatt, pille, Dunkel, true);
 
             // Kopf
@@ -332,6 +336,7 @@ namespace ITWerkstatt.UI
         public void Oeffnen()
         {
             panel.gameObject.SetActive(true);
+            transform.SetAsLastSibling();
             panel.SetAsLastSibling();
             ZeigeAst(ast);
             StartCoroutine(Einblenden());

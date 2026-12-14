@@ -50,7 +50,7 @@ namespace ITWerkstatt.Skills
 
         public void Setzen(string id, int stufe)
         {
-            if (baum.Finde(id) == null) return;
+            // Auch unbekannte IDs behalten, damit ein kaputter Baum keinen Spielstand loescht
             stufen[id] = stufe;
         }
 
