@@ -7,6 +7,11 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: P_accent
+    second: {fileID: 2100000, guid: 70a83d649b2c74885a9147e87bfd3192, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: P_beige
     second: {fileID: 2100000, guid: 825ba2773d12f4da39af9d66aad7f99b, type: 2}
   - first:
@@ -37,8 +42,43 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: P_mat
+    second: {fileID: 2100000, guid: 4d43858c882064d12873796b4357ba19, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: P_metal
     second: {fileID: 2100000, guid: ddd9a6ef3cfcf4bb5b855bb7e45c9364, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: P_note
+    second: {fileID: 2100000, guid: 8e27763876247414f89673946107a588, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: P_note2
+    second: {fileID: 2100000, guid: 6f1ee001e4cdb4b8f989f2f50121113d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: P_red
+    second: {fileID: 2100000, guid: 2e176c57a4c1f45a49db310f32da66a6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: P_screen
+    second: {fileID: 2100000, guid: adfe12d95e84149d3b42823b55561b30, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: P_wood
+    second: {fileID: 2100000, guid: e80d8df4347ce4ac89079d37017391fc, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: P_wood2
+    second: {fileID: 2100000, guid: fe4ea0a5102f34c8d962385f3ddd2785, type: 2}
   materials:
     materialImportMode: 1
     materialName: 0

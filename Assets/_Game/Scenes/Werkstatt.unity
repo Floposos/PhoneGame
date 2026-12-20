@@ -20,9 +20,9 @@ RenderSettings:
   m_FogDensity: 0.01
   m_LinearFogStart: 0
   m_LinearFogEnd: 300
-  m_AmbientSkyColor: {r: 0.8666667, g: 0.9098039, b: 1, a: 1}
-  m_AmbientEquatorColor: {r: 0.7254902, g: 0.7882353, b: 0.87058824, a: 1}
-  m_AmbientGroundColor: {r: 0.41960785, g: 0.47843137, b: 0.56078434, a: 1}
+  m_AmbientSkyColor: {r: 0.8, g: 0.85, b: 0.97, a: 1}
+  m_AmbientEquatorColor: {r: 0.64, g: 0.7, b: 0.8, a: 1}
+  m_AmbientGroundColor: {r: 0.36, g: 0.4, b: 0.48, a: 1}
   m_AmbientIntensity: 1
   m_AmbientMode: 1
   m_SubtractiveShadowColor: {r: 0.42, g: 0.478, b: 0.627, a: 1}
@@ -35,7 +35,7 @@ RenderSettings:
   m_DefaultReflectionMode: 0
   m_DefaultReflectionResolution: 128
   m_ReflectionBounces: 1
-  m_ReflectionIntensity: 1
+  m_ReflectionIntensity: 0.35
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 1575069607}
   m_UseRadianceAmbientProbe: 0
@@ -1187,14 +1187,21 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
+  - {fileID: 2100000, guid: 265ee744006cd4b2892e32485800396d, type: 2}
   - {fileID: 2100000, guid: a9c7ad673710745dfa4c544a7c8cccb9, type: 2}
   - {fileID: 2100000, guid: e80d8df4347ce4ac89079d37017391fc, type: 2}
+  - {fileID: 2100000, guid: fe4ea0a5102f34c8d962385f3ddd2785, type: 2}
+  - {fileID: 2100000, guid: 70a83d649b2c74885a9147e87bfd3192, type: 2}
+  - {fileID: 2100000, guid: 8e27763876247414f89673946107a588, type: 2}
+  - {fileID: 2100000, guid: 8c591069bbe0a4eeda7d32a892221374, type: 2}
   - {fileID: 2100000, guid: ba1b90b3e806c4f8b86d398f3259a30a, type: 2}
-  - {fileID: 2100000, guid: 265ee744006cd4b2892e32485800396d, type: 2}
-  - {fileID: 2100000, guid: adfe12d95e84149d3b42823b55561b30, type: 2}
+  - {fileID: 2100000, guid: 6f1ee001e4cdb4b8f989f2f50121113d, type: 2}
   - {fileID: 2100000, guid: ddd9a6ef3cfcf4bb5b855bb7e45c9364, type: 2}
   - {fileID: 2100000, guid: 2e176c57a4c1f45a49db310f32da66a6, type: 2}
-  - {fileID: 2100000, guid: 70a83d649b2c74885a9147e87bfd3192, type: 2}
+  - {fileID: 2100000, guid: adfe12d95e84149d3b42823b55561b30, type: 2}
+  - {fileID: 2100000, guid: f22e4b921f2ef433bbc53a9e8998ac38, type: 2}
+  - {fileID: 2100000, guid: 96238c25d7e4f45c2905a4490f9aa0a9, type: 2}
+  - {fileID: 2100000, guid: fa7b69992815a401caf7801e939a9463, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -17828,7 +17835,7 @@ Light:
   serializedVersion: 13
   m_Type: 1
   m_Color: {r: 1, g: 0.9098039, b: 0.78431374, a: 1}
-  m_Intensity: 1.15
+  m_Intensity: 1.35
   m_Range: 10
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.802082

@@ -12,6 +12,21 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: P_cash
+    second: {fileID: 2100000, guid: 8c591069bbe0a4eeda7d32a892221374, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: P_coffee
+    second: {fileID: 2100000, guid: f22e4b921f2ef433bbc53a9e8998ac38, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: P_copper
+    second: {fileID: 2100000, guid: 96238c25d7e4f45c2905a4490f9aa0a9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: P_dark
     second: {fileID: 2100000, guid: 265ee744006cd4b2892e32485800396d, type: 2}
   - first:
@@ -24,6 +39,21 @@ ModelImporter:
       assembly: UnityEngine.CoreModule
       name: P_metal
     second: {fileID: 2100000, guid: ddd9a6ef3cfcf4bb5b855bb7e45c9364, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: P_note
+    second: {fileID: 2100000, guid: 8e27763876247414f89673946107a588, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: P_note2
+    second: {fileID: 2100000, guid: 6f1ee001e4cdb4b8f989f2f50121113d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: P_plant
+    second: {fileID: 2100000, guid: fa7b69992815a401caf7801e939a9463, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
@@ -44,6 +74,11 @@ ModelImporter:
       assembly: UnityEngine.CoreModule
       name: P_wood
     second: {fileID: 2100000, guid: e80d8df4347ce4ac89079d37017391fc, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: P_wood2
+    second: {fileID: 2100000, guid: fe4ea0a5102f34c8d962385f3ddd2785, type: 2}
   materials:
     materialImportMode: 1
     materialName: 0
